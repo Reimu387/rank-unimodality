@@ -1,16 +1,13 @@
-# Release checklist / 公开发布前的清单
+# Research draft and release checklist / 手稿与版本清单
 
-The PDFs are complete, compiled bilingual research drafts, but the following decisions belong to the authors.
+## Public draft / 公开手稿
 
-- [x] Both manuscripts and the README credit Codex (OpenAI AI model) and name Xuanming Zhang as corresponding author. The manuscripts retain the research-draft designation.
-- [ ] Complete and verify all four bibliographic records in both `.tex` files, including full author names, exact titles, publication or preprint dates, relevant theorem or conjecture numbers, and stable URLs/DOIs/arXiv IDs. The supplied notes do not contain the full references; no bibliographic data has been guessed and no external literature search was available.
-- [ ] Review the new derived results: Lemma 4 (two-ended truncation), Corollary 5 (linear representative bound), Proposition 8 (fixed-length slack threshold), and Corollary 12 (excess refinement). These have proofs in both manuscripts. Check the derivations and attribution before release. The original gap-based verification script is preserved unchanged.
-- [ ] Confirm the numerical tables against `verification/arms-run.txt`. The default route was fully rerun through delta 13. The original note reports the alternative `bands` route; it has not been fully rerun for this consolidation.
-- [ ] Choose explicit reuse licenses with all coauthors/rightsholders. A possible choice is MIT for code and CC BY 4.0 for the text/PDF, but this is a suggestion, not a license grant. Add the appropriate license texts and scope declarations to the repository. No license has been selected on behalf of the authors.
-- [x] Recompile the English and Chinese PDFs with the updated byline.
-- [x] Create the public GitHub repository for the research draft.
-- [ ] For a stable release, add a version tag and citation metadata. A DOI archive is optional.
+- [x] Both manuscripts and the README credit Codex (OpenAI AI model) and name Xuanming Zhang as corresponding author. / 中英文手稿及 README 的署名为 Codex (OpenAI AI model)，通讯作者为 Xuanming Zhang。
+- [x] The manuscripts use one bibliography for the conjecture, the known families of hosts, the symmetric peak identity, and the initial-rank inequality. / 两份手稿共用同一份参考文献，列明猜想、已知情形、最大项恒等式和初始秩不等式的来源。[References / 参考文献](paper/references.tex)
+- [x] The bilingual draft, the PDF files, and the archived default-route verification for the ten slacks from 4 to 13 are available in the repository. / 仓库收录双语稿件、PDF 和默认路线对差额 4 至 13 的十组运行记录。[Run log / 运行记录](verification/arms-run.txt)
 
-## Editorial scope
+## For a stable release / 正式版本待办
 
-The two provided research notes were consolidated into a single article in Chinese and English, with the same theorem numbering and main proof structure. The nonnegative binomial transform, fixed-length finiteness, and actual obstruction bounds are the central contributions; computation is separated into its own section. The earlier fixed-gap compression is retained as context and replaced in the main argument by a shorter proved boundary-cap lemma. The original small-slack verification and Newton-family certificate remain in the original script. The code for the supplementary cap check was added separately. No claim of solving the general Vatter conjecture, proving all length-seven hosts, or extending the certified range past delta 13 is made. The proposed linear bound on exceptional-arm weights remains an open question.
+- [ ] Review the proofs of the two-ended truncation, the linear bound on representative weight, the fixed-length threshold, and the excess refinement. / 复核双端截断、代表元重量的线性界、固定长度阈值和基于总超额的加强界。
+- [ ] Choose licenses for the manuscripts and code with the rights holders. / 与权利人确定论文和代码的许可协议。
+- [ ] Tag a stable version and record its citation metadata. A DOI archive is optional. / 为正式版本创建标签并登记引用信息，可选用 DOI 归档。
