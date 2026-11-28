@@ -1,0 +1,16 @@
+delta | small-total pairs | exceptional arms | candidate bucket pairs | exact large-total pairs | result
+  H=2: 6 exceptional arm records; weight at most 4
+4 | 0 | 6 | 8 | 0 | PASS
+5 | 4 | 6 | 2 | 0 | PASS
+  H=3: 27 exceptional arm records; weight at most 8
+6 | 40 | 27 | 204 | 0 | PASS
+7 | 227 | 27 | 125 | 0 | PASS
+  H=4: 133 exceptional arm records; weight at most 13
+8 | 1011 | 133 | 4573 | 0 | PASS
+9 | 3889 | 133 | 3662 | 0 | PASS
+  H=5: 615 exceptional arm records; weight at most 16
+10 | 13708 | 615 | 113462 | 0 | PASS
+11 | 45460 | 615 | 101380 | 0 | PASS
+  H=6: 2,783 exceptional arm records; weight at most 21
+12 | 144699 | 2783 | 2309119 | 0 | PASS
+13 | 446795 | 2783 | 2166890 | 0 | PASS

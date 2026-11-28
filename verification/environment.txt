@@ -1,0 +1,8 @@
+Python 3.13.5
+XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)
+Original scripts (SHA-256):
+788c3bf92fcfa0ad5e74177d67197cb1c31ee3985528e159f2691f40583076a2  code/slack_certificate.py
+8aec62e22a7363e6fcee07cbf1b045a0395b112aa57387ebe25f25d532f860b9  code/verify_composition.py
+Input files (SHA-256):
+788c3bf92fcfa0ad5e74177d67197cb1c31ee3985528e159f2691f40583076a2  /mnt/data/slack_certificate.py
+8aec62e22a7363e6fcee07cbf1b045a0395b112aa57387ebe25f25d532f860b9  /mnt/data/verify_composition.py

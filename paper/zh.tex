@@ -1,0 +1,308 @@
+\documentclass[UTF8,zihao=-4,fontset=fandol]{ctexart}
+\input{common.tex}
+\geometry{top=23mm,bottom=24mm}
+\setlength{\parskip}{0.15em}
+\renewcommand{\proofname}{证明}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注}
+\title{广义子词序中的秩单峰性：\\非负二项式变换、中央曲率与有限障碍}
+\author{\researchauthor\\[2pt]{\small 通讯作者：\correspondingauthor}}
+\date{\draftdate\quad\textbullet\quad 研究预印本（初稿）}
+\begin{document}
+\maketitle
+\begin{abstract}
+对正整数组合 $w$，令 $F_w(q)$ 按总重量计数广义子词序中位于 $w$ 之下的所有不同组合（含空词）。记 $N=|w|$、$M=\max w$、$\delta=N-2M$，并在 $\delta\ge2$ 时令 $H=\lfloor\delta/2\rfloor$。本文从两个互补方向限制秩单峰性的可能反例。首先，对每个固定长度 $\ell$，存在可有效计算的 $B_\ell$，使 $\delta\ge B_\ell$ 时必有单峰性；其次，任意 $\delta\ge2$ 的反例，其实际重量至多为 $8H^2+4H-\delta$。因此，每个固定长度至多有有限多个反例。第一项限制使用贪心嵌入盒子分解与区间卷积的中央严格负曲率；第二项限制使用顶部秩系数的非负二项式变换，以及可沿最大项分解传递的单侧单调性判据。本文还给出双端截断引理、关于非一部件数量的单峰性充分条件，以及插入连续 1 段的精确生成函数恒等式。作为独立的计算辅助应用，有限整数证书验证了 $\delta\le13$ 的任意长度、任意部件大小的宿主。一般的单峰性猜想尚未解决。
+\end{abstract}
+\noindent\textbf{关键词：}广义子词序；整数组合；秩单峰性；二项式变换；区间卷积；有限验证。
+
+\section{引言与主要结果}
+组合是正整数构成的有限词。对 $u=(u_1,\ldots,u_r)$ 与 $w=(w_1,\ldots,w_\ell)$，若存在 $i_1<\cdots<i_r$ 使每个 $u_j\le w_{i_j}$，则记 $u\le w$。定义
+\[
+ |w|=\sum_i w_i,\qquad F_w(q)=\sum_{u\le w}q^{|u|}=\sum_{k=0}^N a_k(w)q^k,
+ \qquad d_k(w)=a_k(w)-a_{k-1}(w).
+\]
+求和按不同的词计数，而不是按嵌入计数。空词的重量为零，秩多项式为 1；约定空词的最大项为零，区间外的系数取零。非空宿主有 $a_0=a_N=1$，且每个秩 $0,\ldots,N$ 都有元素，可逐步减少一单位重量得到。原研究笔记将这一类主理想的秩单峰性猜想归于 Vatter 的猜想 2.6 \cite{vatter}，并引述 Chen 关于长度至多六的结果 \cite{chen}，以及 Zhang--Zhang 关于至多一个严格下降和先弱升后弱降宿主的结果 \cite{zz}。本文使用 \cite{zz} 中的最大项恒等式，以及 Pouzet 的初始秩不等式 \cite{pouzet}。正式投稿前须补齐这些文献的书目信息。
+
+\begin{theorem}[固定长度的有限反例]\label{thm:length}
+对每个固定的 $\ell\ge2$，存在可有效计算的整数 $B_\ell$，使得当 $\len(w)=\ell$ 且 $\delta\ge B_\ell$ 时，$F_w$ 单峰。特别地，每个固定长度的非单峰宿主只有有限多个。
+\end{theorem}
+\begin{theorem}[非一部件判据与反例重量界]\label{thm:bound}
+选定一个最大项，写 $w=AMB$，令 $n$ 为两臂中大于 1 的部件数。设 $\delta\ge2$、$H=\lfloor\delta/2\rfloor$。
+\begin{enumerate}[label=(\roman*)]
+\item 若 $n\ge2H+1$，则 $F_w$ 单峰。当 $H\le4$ 时，$n\ge2H$ 即可。在这些条件下，式 \eqref{eq:window} 所示待查窗口内的一阶差分随秩增加而不增。
+\item 任意非单峰宿主均满足
+\begin{equation}\label{eq:quadratic}N\le8H^2+4H-\delta\le2\delta^2+\delta.\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{theorem}[计算辅助的差额范围]\label{thm:computed}
+所有满足 $\delta\le13$ 的宿主均秩单峰。其中 $\delta\le3$ 由解析证明得到；$4\le\delta\le13$ 使用第 \ref{sec:compute} 节的有限精确整数证书。
+\end{theorem}
+定理 \ref{thm:length}、\ref{thm:bound} 是不依赖定理 \ref{thm:computed} 的解析结论。它们约束的是反例本身，而不仅是某种等价关系下的代表元。特别地，固定长度下所有充分大重量的宿主都单峰。本合并稿还给出两个初等加强：直接双端截断（引理 \ref{lem:cap}）和基于总超额的反例重量界（推论 \ref{cor:excess}）。
+
+\section{贪心嵌入盒子与中央窗口}\label{sec:local}
+\subsection{不交盒子分解}
+对子词逐字取最左可用位置。固定被选中的位置集合 $I=\{i_1<\cdots<i_r\}$，令 $i_0=0$，并置
+\[
+ b_j=\max(\{w_h:i_{j-1}<h<i_j\}\cup\{0\}).
+\]
+具有该贪心嵌入的所有词，恰由独立区间 $b_j+1\le u_j\le w_{i_j}$ 给出。舍去空盒子，可得
+\begin{equation}\label{eq:boxes}
+ F_w(q)=\sum_I q^{\sum_j(b_j+1)}\prod_{j=1}^r[w_{i_j}-b_j]_q,
+ \qquad [m]_q=1+q+\cdots+q^{m-1}\ (m\ge1).
+\end{equation}
+空位置集合贡献 1。盒子的秩多项式是连续区间多项式的乘积，因而对称且单峰（非负对称单峰序列的卷积仍对称单峰）。其对称中心 $c_I$ 满足 $2c_I=r+\sum_j(w_{i_j}+b_j)\le N+r$，因为各跳过区间互不相交。将整长盒子与恰遗漏最后一个位置的盒子合并，得
+\[
+ \prod_{i<\ell}(q+\cdots+q^{w_i})(1+q+\cdots+q^{w_\ell}),
+\]
+其中心是 $(N+\ell-1)/2$，而所有其余盒子的中心均不超过此数。因此
+\begin{equation}\label{eq:right}a_U\ge a_{U+1}\ge\cdots\ge a_N,\qquad U=\left\lfloor\frac{N+\ell-1}{2}\right\rfloor.\end{equation}
+另一方面，将 $w$ 编为由大小 $w_i$ 的连续等价类构成的有限线序。其 $k$ 元诱导子结构的同构类型正是重量 $k$ 的子词。Pouzet 的关联矩阵定理 \cite[定理 1.6]{pouzet} 给出：若 $i\le j$ 且 $i+j\le N$，则 $a_i\le a_j$。特别地，$a_0\le\cdots\le a_{\lceil N/2\rceil}$。故只需排除这两个界之间的一阶差分先负后正。
+
+\subsection{最大项分解与差额窗口}
+选定最大项 $M$，写 $w=AMB$，记
+\[
+ T=|A|+|B|=M+\delta,\quad P=F_AF_B=\sum_jp_jq^j,\quad C=(F_A-1)(F_B-1)=\sum_jc_jq^j.
+\]
+不能嵌入 $A$ 的词有唯一的最长可嵌入 $A$ 的前缀。以一个字母 $x\le M$ 作延长，使其首次无法嵌入 $A$，并将剩余部分嵌入 $B$。所有候选延长贡献 $(q+\cdots+q^M)F_A$，而仍能嵌入 $A$ 的非空延长贡献 $F_A-1$。由此得已有恒等式 \cite[第 4 节]{zz}：
+\begin{equation}\label{eq:peak}
+ F_{AMB}=F_A+F_B+(q+\cdots+q^M-1)P=1+(q+\cdots+q^M)P-C.
+\end{equation}
+对任意词 $D$ 定义逆序多项式 $R_D(q)=q^{|D|}F_D(q^{-1})$。记 $r_h=p_{T-h}$、$c_h^*=c_{T-h}$，区间外取零。定义
+\begin{equation}\label{eq:slope}S_h=r_h+c_h^*-c_{h-1}^*,\qquad d_{T-h+1}=S_h-p_{\delta-h}\quad(T-h+1\ge2).\end{equation}
+该式由 \eqref{eq:peak} 乘 $1-q$ 立即得到。对 $k\ge T+2$，$d_k=-p_{k-M-1}\le0$。若 $\delta\ge1$，则 $d_{T+1}=1+c_0^*-p_\delta\le0$：两臂均非空时，$1\le\delta<T$ 至少有两种可行臂重量拆分；一臂为空时有一种即足够。因此从秩 $T$ 起不增。若 $\delta\le0$，初始单调区间至少到 $T$，至多留出 $T+1$ 一步，故单峰。若 $\delta=1,2,3$，初始单调区间到 $T-\lfloor\delta/2\rfloor$，同样至多留出一步。对 $\delta\ge2$，精确的判定窗口为
+\begin{equation}\label{eq:window}d_{T-H+1},\ldots,d_T,\qquad\text{即按 }h=H,H-1,\ldots,1\text{ 读取式 \eqref{eq:slope}。}\end{equation}
+它与式 \eqref{eq:right} 给出的长度窗口的交集也足够。对带一元关系标记左右两臂的线序使用 Pouzet 定理，得 $p_j\le p_{j+1}$ 当 $2j+1\le T$（诱导类型与有序子词对一一对应）。因此，当
+\begin{equation}\label{eq:large}T\ge2\delta-3\end{equation}
+时，$p_{\delta-h}$ 随 $h$ 从 $H$ 减到 1 而不减。
+
+\section{双端截断}\label{sec:cap}
+\begin{lemma}[双端截断不变性]\label{lem:cap}
+对任意组合 $D$ 和整数 $j\ge0$，将每个部件 $x$ 改为 $\min(x,j+1)$，得 $D'$。则
+\[F_D\equiv F_{D'}\pmod{q^{j+1}},\qquad R_D\equiv R_{D'}\pmod{q^{j+1}}.\]
+\end{lemma}
+\begin{proof}
+低端结论成立，因为重量不超过 $j$ 的词的每个部件至多为 $j$。对于高端，式 \eqref{eq:boxes} 中任一贪心盒子 $I$ 相对于全宿主重量的逆序贡献为
+\[q^s\prod_{a=1}^r[w_{i_a}-b_a]_q,\qquad s=\sum_{i\notin I}w_i.\]
+约定 $m\le0$ 时 $[m]_q=0$。若 $s>j$，截断后的跳过重量仍大于 $j$：要么所有跳过部件不变，要么某个被截断的跳过部件本身贡献 $j+1$。若 $s\le j$，所有跳过部件均不变，$b_a\le s$，且被截断的选中部件的新宽度至少为 $j+1-s$。故其区间因子至 $j-s$ 阶的系数保持。每个盒子的贡献至 $j$ 阶相同，求和即得。
+\end{proof}
+\begin{corollary}[线性代表元重量界]\label{cor:cap}
+若 $\delta\ge2$，则任意宿主均有一个同长度、同差额、式 \eqref{eq:window} 的差分逐项相同的代表元，且其重量至多为 $(2\ell-3)\delta$。
+\end{corollary}
+\begin{proof}
+将两臂的每个部件截至 $\delta$，得 $A',B'$，置 $T'=|A'|+|B'|$、$M'=T'-\delta$。选取原来最大的臂项，截断后仍为最大臂项。其余臂项的总重量原本至少为 $\delta$；截断后，要么总和不变，要么有一个部件本身至少为 $\delta$。故 $M'\ge\max(A',B')\ge1$。引理 \ref{lem:cap} 保持 $P$ 至 $\delta-1$ 阶的低端系数及各臂至 $H$ 阶的高端系数。截断重量 $\min(|D|,H+1)$ 同样保持，故 $R_D-q^{|D|}$ 至 $H$ 阶也不变。相乘得到式 \eqref{eq:slope} 中完全相同的 $r_h,c_h^*,p_{\delta-h}$。最后 $N'=2T'-\delta\le(2\ell-3)\delta$。
+\end{proof}
+\begin{remark}
+原笔记的空档截短保持整个长度中央窗口，其重量界为 $2(\ell-1)((\ell+1)(\delta+\ell+2)+1)$。引理 \ref{lem:cap} 取截断值 $\delta+\ell+3$ 同样可保持整个窗口。推论 \ref{cor:cap} 采用较短的差额窗口。这里约束的是代表元重量，而不是原宿主的实际重量。
+\end{remark}
+
+\section{固定长度的中央曲率}\label{sec:curv}
+\begin{lemma}[中央严格凹性]\label{lem:curv}
+固定 $\ell\ge3$ 及 $0<\eta<1$。存在整数 $n_*(\ell,\eta)$，使得当 $N\ge n_*(\ell,\eta)$ 且 $2M\le(1-\eta)N$ 时，
+\[a_k-2a_{k-1}+a_{k-2}<0\qquad (|k-N/2|\le\ell+2).\]
+对有理 $\eta$，该阈值可以有效计算。
+\end{lemma}
+\begin{proof}
+假设存在重量无界的失败宿主序列。取子列使 $w_i/N\to x_i$，其中 $\sum x_i=1$，$\max x_i\le(1-\eta)/2$。令 $J=\{i:x_i>0\}$、$p=|J|\ge3$，并记 $V=\prod_{i\notin J}w_i$（空积为 1）。称 $J$ 中的位置为大位置。每个非空盒子拆为属于大位置的区间因子及其余因子。后者的系数总和至多为 $V$，且只产生 $o(N)$ 的平移；在整长盒子中其系数总和恰为 $V$。
+
+若盒子保留全部大位置，则这些区间的下界为 $o(N)$，宽度除以 $N$ 后趋于相应的 $x_i$。对正宽度 $y_1,\ldots,y_p$，记 $H_y=\one_{[0,y_1]}*\cdots*\one_{[0,y_p]}$。当 $p\ge4$ 时，其连续二阶导数为
+\begin{equation}\label{eq:spline}
+ H_y''(z)=\frac{1}{(p-3)!}\sum_{E\subseteq[p]}(-1)^{|E|}\pos{z-\sum_{i\in E}y_i}^{p-3}.
+\end{equation}
+将区间指示函数写为阶跃函数之差后卷积即得此式。离散版本来自
+\[(1-q)^2\prod_i[m_i]_q=\frac{\prod_i(1-q^{m_i})}{(1-q)^{p-2}}.\]
+在计入区间下界平移后，秩 $k$ 处的每个展开项是 $\binom{u+p-3}{p-3}$（$u\ge0$），否则取零，其中 $u=k-\sum_iL_i-\sum_{i\in E}m_i$。除以 $N^{p-3}$ 后，它与 $(u/N)_+^{p-3}/(p-3)!$ 的误差为 $O_\ell(1/N)$，在 $|u|=O_\ell(N)$ 时一致成立。于是对所有中央秩和上述小因子平移，大因子的归一化二阶差分趋于 $H_x''(1/2)$。
+
+下面说明该极限严格为负。取最长的两个宽度 $b\ge c$，将其余区间移至原点后卷积，记为 $G$。在总卷积的中心，
+\begin{equation}\label{eq:negative}
+ H_y''\left(\tfrac12\sum_i y_i\right)=2\bigl(G((b+c)/2)-G((b-c)/2)\bigr).
+\end{equation}
+$G$ 为偶函数，在正半轴不增，并在超过其最长因子半宽后至支撑右端严格下降。两个因子的情形由三角形或梯形公式直接得出。归纳时将最长宽度 $e$ 的区间分离，余下卷积记为 $g$，则 $z>e/2$ 时导数为 $g(z+e/2)-g(z-e/2)$。在支撑内部，较近的点仍在旧支撑内部，较远的点已超过余下最长因子半宽，故该差严格为负。由于 $2b<\sum_i y_i$，点 $(b-c)/2$ 严格位于 $G$ 的支撑内部，而 $(b+c)/2$ 大于其任一因子的半宽。因此式 \eqref{eq:negative} 严格为负。
+
+当 $p=3$ 时，离散展开的分母为 $1-q$。三个极限正宽度之和为一且都小于二分之一，故中央点严格大于每个单项宽度、小于每对宽度之和。充分大时，所有所需平移的大因子二阶差分恰为 $1-3=-2$。
+
+两种情形下，所有保留 $J$ 的盒子最终均有非正二阶差分，仅整长盒子就贡献至多 $-c_xVN^{p-3}$，其中 $c_x>0$。遗漏至少一个大位置的盒子至多有 $s\le p-1$ 个大因子。若 $p\ge4$、$s\ge3$，将两个 $1-q$ 分别乘入两个区间，得至多四个其余 $s-2$ 个区间乘积的带符号平移。因指定除最后一个坐标外的所有坐标即可确定最后一个，其系数至多为 $(N+1)^{s-3}$。若 $s\le2$，常数界 4 即足够。乘回小因子，系数界增加至多 $V$ 倍。盒子至多 $2^\ell$ 个，所以这些误差合计为 $O_\ell(VN^{p-4})$，严格小于主负项的量级。
+
+若 $p=3$，遗漏大位置的盒子至多有两个大因子。乘 $(1-q)^2$ 后只在端点及有界平移处贡献，其归一化极限属于三个正 $x_i$ 的子集和：端点来自互异的选取位置或互不相交的跳过区间的最大值。没有子集和等于 $1/2$。小因子只产生 $o(N)$ 的平移，所以这些盒子最终在中央没有贡献。两种情形均与失败序列矛盾，故存在所述阈值。
+\end{proof}
+\paragraph{有效阈值。} 下面给出终止的有理选界手续，而不声称界适于实际穷举。取 $h_0=1/(2\ell)$，依次选取正有理数 $h_0>h_1>\cdots>h_\ell$。对 $h=h_j$ 及每个 $4\le p\le\ell$，考虑紧集
+\[y_i\in[h/2,1],\quad S=\sum_i y_i,\quad S-2\max_i y_i\ge\eta/2.\]
+由式 \eqref{eq:negative} 与连续性，存在有理 $\gamma,\rho>0$，使上述紧集上只要 $|z-S/2|\le\rho$，即有 $H_y''(z)\le-\gamma$。逐次尝试 $\gamma=\rho=2^{-m}$，用式 \eqref{eq:spline} 的有限分段多项式作实闭域量词消去，即可验证且搜索终止。令 $\rho\le\eta/8$，取 $h_{j+1}<\min(h_j,\rho,\eta)/(100(\ell+1))$。因至少一项的归一化重量不小于 $1/\ell$，$\ell$ 个区间 $[h_{j+1},h_j)$ 中必有一档不含任何归一化部件。此时大部件比例至少为 $h_j$，小部件比例小于 $h_{j+1}$，且至少有三个大部件。保留全部大部件的盒子中，大区间归一化宽度至少为 $h_j/2$，总宽度减两倍最大宽度至少为 $\eta-2\ell h_{j+1}\ge\eta/2$，中央求值点偏离这些大区间中心至多 $4\ell h_{j+1}+(2\ell+2)/N$。三大部件的情形，单项与两项和离半权重的距离在小平移前至少为 $\eta/2-\ell h_{j+1}$，故端点论证也可有效实施。展开有限二项式表达式即可将一致的离散误差界定为某个有理常数乘 $1/N$。取 $N$ 足够大，使上述位移不超过 $\rho$、误差至多为 $\gamma/4$，且对 $p\ge4$ 有 $4\cdot2^\ell V(N+1)^{p-4}<\gamma VN^{p-3}/4$。对有限档取阈值的最大值。本文尚未给出适于穷举的 $n_*$ 或 $B_7$ 数值。
+
+\begin{proposition}[固定长度的大差额情形]\label{prop:large}
+当 $\ell\ge3$ 时，定理 \ref{thm:length} 的第一个结论可取阈值
+\[B_\ell=\max\{2,n_*(\ell,1/(2\ell-3))\}.\]
+\end{proposition}
+\begin{proof}
+使用推论 \ref{cor:cap}。对代表元有 $N'\ge\delta$，且 $\delta/N'\ge1/(2\ell-3)$。若 $\delta\ge B_\ell$，引理 \ref{lem:curv} 保证其长度中央窗口的一阶差分严格递减，与初始、终末单调区间合并即得单峰性。因差额窗口保持，原宿主亦单峰。长度一和二均有 $\delta\le0$。
+\end{proof}
+
+\section{顶部系数的非负二项式变换}\label{sec:transform}
+\begin{theorem}[顶部秩的二项式变换非负性]\label{thm:binom}
+令 $b=b(D)$ 为 $D$ 中大于 1 的部件数。作为形式幂级数，有
+\begin{equation}\label{eq:transform}
+ (1-y)^bR_D\left(\frac{y}{1-y}\right)=\sum_{j\ge0}\gamma_jy^j,\qquad\gamma_j\ge0.
+\end{equation}
+该结论对任意一批贪心嵌入盒子的和成立，倒序仍以整个宿主的重量为准。对两个宿主，也可任取一批盒子对，使用两个宿主的总重量和非一部件总数。
+\end{theorem}
+\begin{proof}
+每个非空贪心盒子的逆序多项式为 $q^s\prod_{a=1}^d[L_a]_q$，其中 $s$ 是跳过重量，$d$ 计宽度 $L_a\ge2$ 的区间（宽度为 1 的因子略去）。断言 $s+d\ge b$。每个跳过的非一部件由其跳过重量支付；每个非空跳过区间的重量至少为其中非一部件数加一，该额外单位可支付紧随其后的宽度为 1 的选中非一部件；其余选中非一部件的区间宽度至少为 2，由 $d$ 计入。尾部跳过位置也计入 $s$。故断言成立。又有
+\[(1-y)[L]_{y/(1-y)}=1+\sum_{a=2}^{L-1}\frac{y^a}{(1-y)^{a-1}}\quad(L\ge2).
+\]
+代入变换后，剩余因子为 $y^s/(1-y)^{s+d-b}$。各因子的幂级数系数均为非负整数，求和即得。对盒子对，$s,d,b$ 分别相加，论证相同。
+\end{proof}
+反变换为
+\begin{equation}\label{eq:inverse}
+ r_h=\sum_{j=0}^h\gamma_j\binom{b-j}{h-j},
+\end{equation}
+其中广义二项式系数对整数 $m$ 定义为 $[q^k](1+q)^m$，$k<0$ 时取零。当 $0\le h<b$ 时，恒等式
+\[(h+1)r_{h+1}-(b-h)r_h=\sum_j j\gamma_j\binom{b-j}{h+1-j}\ge0\]
+给出顶部秩增长不等式。对于限制两臂均非空的子词对，该不等式也成立。
+
+\paragraph{定理 \ref{thm:bound}(i) 的证明。} 对 $P-C$ 和 $C$ 的逆序多项式分别应用定理 \ref{thm:binom}，使用同一指数 $n$。它们分别对应至少一臂为空和两臂均非空的盒子对。第 $j$ 阶非负变换系数在式 \eqref{eq:slope} 的 $S_h$ 中的贡献，分别是该系数乘以
+\begin{equation}\label{eq:columns}
+ \binom{n-j}{h-j},\qquad 2\binom{n-j}{h-j}-\binom{n-j}{h-j-1}.
+\end{equation}
+当 $m\ge2k+1$ 时，两列从指标 $k-1$ 到 $k$ 均不减。对于第二列，$k\ge1$ 时，其差除以 $\binom m{k-1}$ 得
+\[\frac{2(m-k+1)}k-3+\frac{k-1}{m-k+2}.\]
+该式在 $m\ge2k$ 时随 $m$ 增加而增大；在 $m=2k+1$ 处等于 $12/(k(k+3))$，在 $m=2k$ 处等于 $(4-k)/(k(k+2))$。$k=0$ 时进入项直接为正。若 $n\ge2H+1$，所需范围内 $m=n-j\ge2(h-j)+1$。若 $H\le4$，同理允许 $n=2H$。故 $S_h$ 随 $h$ 不减。此时 $T\ge2n\ge2\delta-3$，因而 $p_{\delta-h}$ 随 $h$ 减小而不减。式 \eqref{eq:slope} 的一阶差分随秩增加而不增，证得 (i)。特别地，正差额满足 $\delta\le n-1$ 即足够，非正差额已在前文处理。这一判据允许长度、差额和下降次数均无界。
+
+\section{单侧单调性与反例实际重量}\label{sec:one}
+\begin{lemma}[单侧判据]\label{lem:one}
+设 $T\ge2\delta-3$。若一侧臂（不妨设为 $A$）满足 $|A|>H$，且 $R_A$ 的系数在亏损 $0,\ldots,H$ 内不减，则无论另一侧可行臂为何，$F_{AMB}$ 均单峰。
+\end{lemma}
+\begin{proof}
+令 $R_B^+=R_B-q^{|B|}$。多项式 $K_B=R_B+(1-q)R_B^+$ 具有非负系数。确实，对每个非空子词指定一个父词：末项大于 1 就减一，否则删去末项。非空父词至多有两个原像，空父词至多有一个。逐秩计数得到上述系数不等式。至 $H$ 阶，$A$ 的空词尚未出现，故 $P$ 的逆序为 $R_AR_B$，而 $C$ 的逆序至该阶与 $R_AR_B^+$ 相同。因此
+\begin{equation}\label{eq:factorSlope}S_h-S_{h-1}=[q^h](1-q)R_AK_B\ge0\quad(1\le h\le H).\end{equation}
+不等式由 $R_A$ 的初始单调性及 $K_B$ 的非负性给出。结合式 \eqref{eq:slope} 和 \eqref{eq:large} 即得。
+\end{proof}
+\begin{lemma}[最大项分解下的向上传递]\label{lem:prop}
+写 $D=XmY$，其中 $m$ 为最大项。若 $|X|>H$ 且 $R_X$ 至 $H$ 阶的系数不减，则 $R_D$ 至 $H$ 阶也不减。对 $Y$ 同样成立。
+\end{lemma}
+\begin{proof}
+令 $L_{m,Y}=([m]_q-q^m)R_Y+q^{m+|Y|}$。这是 $1+(q+\cdots+q^m-1)F_Y$ 在重量 $m+|Y|$ 处的倒序。该正序多项式恰计将 $Y$ 的子词延长一字后首次无法嵌入 $Y$ 的延长，故 $L_{m,Y}$ 的系数非负。将式 \eqref{eq:peak} 倒序得
+\[R_D=R_XL_{m,Y}+q^{m+|X|}R_Y.\]
+末项至 $H$ 阶为零，而 $(1-q)R_XL_{m,Y}$ 至 $H$ 阶系数非负。结论成立；式子关于两臂对称，故对 $Y$ 亦然。
+\end{proof}
+称重量不超过 $H$，或逆序系数在前 $H$ 步确有下降的臂为深度 $H$ 的\emph{异常臂}。由引理 \ref{lem:prop}，异常臂的递归最大项分解的每棵子树都必须是异常臂。若臂中最大部件 $m>H$，则在根处逆序恒等式至 $H$ 阶等于 $[H+1]_qR_XR_Y$，在该范围内不减。若存在长于 $H$ 的连续 1 段，在按非一最大项递归分解时该段作为叶子出现，逆序多项式为 $[t+1]_q$。两种情况均由向上传递与异常性矛盾。此外，若 $b\ge2H-1$，式 \eqref{eq:inverse} 的每列至 $H$ 阶不减。因此重量大于 $H$ 的异常臂的非一部件数至多为 $2H-2$；当 $H\ge2$ 时短臂也自动满足这一界。
+
+\paragraph{定理 \ref{thm:bound}(ii) 的证明。} 当 $H\le1$ 时不存在反例。若 $T<2\delta-3$，则 $N=2T-\delta\le3\delta-8$，已满足式 \eqref{eq:quadratic}。其余情况下，引理 \ref{lem:one} 迫使两臂均为异常臂。两臂中每个非一部件的大小及每个极大连续 1 段的长度均至多为 $H$。若两臂共有 $n$ 个非一部件，则极大 1 段至多有 $n+2$ 个。由 (i)，$n\le2H$，故 $T\le H(2n+2)\le4H^2+2H$。代入 $N=2T-\delta$ 即得。
+
+\begin{corollary}[总超额加强界]\label{cor:excess}
+对于 $\delta\ge4$ 的非单峰宿主，还有
+\[N\le4H^2+16H-12-\delta.\]
+可取此界与式 \eqref{eq:quadratic} 的较小者。
+\end{corollary}
+\begin{proof}
+对重量为 $W$、长度为 $r$ 的臂 $D$，式 \eqref{eq:right} 保证 $R_D$ 至亏损 $W-\lfloor(W+r-1)/2\rfloor=\lceil(W-r+1)/2\rceil$ 不减。故重量大于 $H$ 的异常臂必有 $W-r\le2H-3$；若 $0<W\le H$，则 $W-r\le H-1\le2H-3$，空臂亦满足。在大重量分支中，两臂的总超额至多为 $4H-6$，因而 $T\le4H-6+n+H(n+2)\le2H^2+8H-6$。小重量分支已有 $N\le3\delta-8$，当 $H\ge2$ 时亦不超过所述界。
+\end{proof}
+\paragraph{定理 \ref{thm:length} 的完成。} 由命题 \ref{prop:large}，固定长度的反例有 $4\le\delta<B_\ell$。由式 \eqref{eq:quadratic}，其实际重量至多为 $2B_\ell^2+B_\ell$。这样的组合只有有限多个。特别地，每个固定形状的整数放大族 $tv$ 最终单峰。另一方面，固定 $\delta$ 时式 \eqref{eq:quadratic} 给出不限长度的有限判定。
+
+\section{任意位置插入连续 1 段}\label{sec:ones}
+\begin{theorem}[连续 1 段插入恒等式]\label{thm:ones}
+令 $A,B$ 为任意两词，$D=|A|+|B|$，$t\ge1$。对 $p\le A$ 为空词或末项大于 1，令 $\alpha_A(p)$ 为其最左贪心嵌入之后剩余的宿主位置数，置 $\alpha_A(\emptyset)=\len(A)$。定义 $E_A(q)=\sum_pq^{|p|+\alpha_A(p)}$。则
+\begin{equation}\label{eq:ones}
+ F_{A1^tB}=F_{AB}+(q+\cdots+q^t)E_AE_{B^{\rev}}.
+\end{equation}
+特别地，$t\ge\max(1,D-3)$ 即保证单峰性。
+\end{theorem}
+\begin{proof}
+可嵌入 $A1^tB$ 但不可嵌入 $AB$ 的词，必须通过一段极大连续 1 使用新增位置，将该词写为 $p1^h s$。至多有一段可起此作用：若两段均可，则在两段之间切开，采用使用较后 1 段的嵌入将左边放入 $A$，采用使用较前 1 段的嵌入将右边放入 $B$，便得到在 $AB$ 中的嵌入。固定 $p,s$，将 $p$ 尽量靠左嵌入 $A$、$s$ 尽量靠右嵌入 $B$，则原来至多有 $h_0=\alpha_A(p)+\alpha_{B^{\rev}}(s^{\rev})$ 个位置可容纳中间的 1，插入后至多有 $h_0+t$ 个。新增词恰对应 $h=h_0+1,\ldots,h_0+t$。求和得式 \eqref{eq:ones}。
+
+置 $Q=E_AE_{B^{\rev}}$。由恒等式及满秩唯一，$\deg Q=D$，最高次项系数为 1。在秩 $D+1$ 处，一阶差分为 $-1+[q^D]Q-[q^{D-t}]Q\le0$；更高秩的差分为 $-[q^{k-1-t}]Q\le0$。若 $t\ge D-3$，初始单调区间达到 $\lceil(D+t)/2\rceil\ge D-1$。至多留出一步，故单峰。
+\end{proof}
+
+\section{有界差额的精确计算证书}\label{sec:compute}
+本节是主要定理中唯一依赖穷尽计算的部分。上述解析定理保证，对指定差额，下列有限检验覆盖所有原宿主，不论其长度及部件大小。
+
+\subsection{臂记录的有限递归语法}
+若 $D=XmY$、$m$ 为最大项，则两条递推式为
+\begin{align}
+ F_D&=F_X+F_Y+(q+\cdots+q^m-1)F_XF_Y,\\
+ R_D&=q^{m+|Y|}R_X+q^{m+|X|}R_Y+([m]_q-q^m)R_XR_Y.\label{eq:recursion}
+\end{align}
+两式关于 $X,Y$ 对称。无非一部件的宿主为 $1^t$（$t\ge0$），满足 $F_D=R_D=[t+1]_q$。按非一部件数 $b$ 分层递归生成：若 $b>0$，取非一部件数之和为 $b-1$ 的两个子臂，以及不小于两子臂最大项的根 $m\ge2$。相同记录可合并，仅保存一个代表词。臂记录中的最大项、重量（或适当截断的值）及所需的低端、高端系数，已足以计算父记录。这由式 \eqref{eq:recursion} 直接得出，无须额外保存嵌入信息。
+
+对固定的两个差额 $2H,2H+1$，置 $\Delta=2H+1$。程序 \texttt{slack\_certificate.py} 使用两条路线。
+\begin{enumerate}[label=\arabic*.]
+\item \emph{异常臂路线（\texttt{arms}，默认）。} 在分支 $T\ge2\delta-3$ 中，只需生成异常臂。根满足 $2\le m\le H$，叶子的 1 段满足 $0\le t\le H$，每个臂的非一部件数至多为 $2H-2$。只保留重量至多 $H$ 或在顶部前 $H$ 步确有下降的臂。引理 \ref{lem:prop} 保证被排除记录的任何上层后继均非异常。记录最大项、实际重量、至 $\Delta-1$ 阶的低端系数及至 $H$ 阶的高端系数。配对时要求总非一部件数至多 $2H$（$H\le4$ 时至多 $2H-1$），检验 $T-\max(A,B)\ge\delta$，再用式 \eqref{eq:slope} 判定。
+\item \emph{粗顶部记录路线（\texttt{bands}）。} 此路线不依赖异常臂剪枝。将所有非一部件截至 $\Delta$，所有连续 1 段截至 $2\Delta$。非一部件截断由引理 \ref{lem:cap} 保证。1 段截断保持两端记录：低秩只需使用至多 $\Delta-1$ 个位置，而式 \eqref{eq:ones} 表明 $t>\Delta$ 时至亏损 $H$ 的逆序贡献不依赖 $t$。可行性也保持：选一个原最大的臂项，若其余某个部件被减小，该部件仍贡献 $\Delta\ge\delta$；若某 1 段缩短，则除去选定最大项后仍至少留下 $2\Delta-1$ 个单位。否则其余总重不变。截断后的臂重量保持所需平移。若原来 $T\ge2\delta-3$，且某非一项被缩小，则截断后的最大臂项为 $\Delta$，其余重量至少为 $\delta$；若有 1 段被缩短，则该段本身的重量至少为 $2\Delta$。因此仍在大重量分支。将臂重量记录截至 $2\Delta$，递推即生成有限精确记录。先用浅层顶部系数，只有满足下述必要条件的记录才逐层细化。
+\end{enumerate}
+对于互补分支 $T<2\delta-3$，有 $\delta+1\le T\le2\delta-4$，且 $1\le M=T-\delta\le\delta-4$。两条路线均用式 \eqref{eq:recursion} 按精确重量与最大项生成所有不同的完整秩多项式记录，并直接检验所得 $F_{AMB}$。所以小重量分支独立于顶部记录的初筛。
+
+\subsection{有证明的初筛与细化}
+当 $j\ge1$ 时，不受宿主限制的两份整数组合、总重量为 $j$ 的有序对个数是 $(j+3)2^{j-2}$，由序列 $1,1,2,4,\ldots$ 卷积得到。因此 $p_j\le(j+3)2^{j-2}$。若亏损 $h$ 处的一阶差分为负，随后亏损 $i<h$ 处的差分为正，则由式 \eqref{eq:large} 下低秩系数的单调性与整数性，必有
+\begin{equation}\label{eq:filter}
+ S_i-S_h\ge2,\qquad S_h<p_{\delta-h}\le(\delta-h+3)2^{\delta-h-2}.
+\end{equation}
+又因相关低秩系数为正，必有 $S_i\ge2$。这些必要条件可在精确配对之前排除整组记录。
+
+粗记录路线中，对 $P-C$ 和 $C$ 分别使用定理 \ref{thm:binom} 的非负变换。直接检查式 \eqref{eq:columns} 在 $0\le h\le H$ 上的有限列，选取 $J\le H$ 使所有 $j>J$ 的列均非负且随 $h$ 不减（只有 $j\le H$ 有贡献）。精确顶部系数给出至 $J$ 阶的变换系数：
+\[\gamma_j=\sum_{k=0}^j(-1)^{j-k}\binom{n-k}{j-k}r_k.\]
+舍去余下各列相当于从 $S_h$ 减去一个非负且不减的序列，所以式 \eqref{eq:filter} 对保留的部分序列仍是必要条件。递推生成亏损 $J$ 的全部粗记录并初筛；对通过者，反向展开其生成规则，恢复所有兼容的精细记录。只有通过更深顶部检验的候选才需生成低秩系数。
+
+两条路线均可将截断重量及低于 $H$ 的全部顶部系数相同的记录分组。增大某臂亏损 $H$ 的系数，只会增大或保持 $S_H$（乘数为 1 或 2），不影响更小的亏损。最早一步的差分随之增加，不会使先负后正更容易出现。因此先用两组实际可达的最小值检验，便可排除整组候选。其余记录对用式 \eqref{eq:slope} 按亏损递减顺序精确判定。若找到反例，程序保留对应宿主。
+
+所有运算均为精确整数。程序将多项式系数编码为以 2 的幂为底的整数数位，用整数乘法实现卷积，用位掩码实现截断。顶部系数的数位宽度可由亏损坐标界定：记录每个非一位置的亏损及每段极大连续 1 的删除数。两臂有 $n$ 个非一位置时，坐标数至多为 $g=2n+2$，故 $g\ge1$ 时 $r_h\le\binom{g+h-1}{h}$。低端系数由不受宿主限制的组合对数界定。程序数位宽度大于这些界；小重量分支使用另外的宽度，大于臂对总数的界 $2^T$（并预留两个单臂项的空间）。中间带符号的多项式运算仍在整数上完成，最终非负系数由位掩码取得。
+
+\subsection{计算结果与复现}
+表 \ref{tab:cert} 为合并整理时重新运行原 Python 程序所得的默认路线完整结果。原笔记还报告了同一差额范围内粗顶部路线的完整验证。两条路线的小重量记录数相同；它们共享递推及小重量分支，不应称为完全独立的两份证明。
+\begin{table}[htbp]
+\centering\small
+\caption{异常臂路线的精确证书。候选组对是最终精确配对检验前的数量。}\label{tab:cert}
+\begin{tabular}{rrrrrl}\toprule
+$\delta$ & 小重量记录对 & 异常臂记录 & 候选组对 & 精确大重量对 & 结果\\\midrule
+4 & 0 & 6 & 8 & 0 & 通过\\
+5 & 4 & 6 & 2 & 0 & 通过\\
+6 & 40 & 27 & 204 & 0 & 通过\\
+7 & 227 & 27 & 125 & 0 & 通过\\
+8 & 1,011 & 133 & 4,573 & 0 & 通过\\
+9 & 3,889 & 133 & 3,662 & 0 & 通过\\
+10 & 13,708 & 615 & 113,462 & 0 & 通过\\
+11 & 45,460 & 615 & 101,380 & 0 & 通过\\
+12 & 144,699 & 2,783 & 2,309,119 & 0 & 通过\\
+13 & 446,795 & 2,783 & 2,166,890 & 0 & 通过\\\bottomrule
+\end{tabular}
+\end{table}
+由解析覆盖性及表 \ref{tab:cert}，定理 \ref{thm:computed} 得证。本文不声称已经完整解决长度七的情形，也不声称验证了大于 13 的差额。
+
+两份原始脚本仅需 Python 3.10 或更新版本及其标准库。在仓库根目录运行：
+\begin{verbatim}
+python code/slack_certificate.py --self-test
+python code/slack_certificate.py 4 5 6 7 8 9 10 11 12 13 --verbose
+python code/verify_composition.py
+\end{verbatim}
+加上 \texttt{--method bands} 可使用另一条路线。自检用按首字母最左匹配位置的直接递推，分别核验 6,813 个粗记录校准域中的臂、292 个剪枝校准域中的臂及 400 对独立生成的臂。另一脚本核验原空档截短、1 段插入、低差额情形以及下节的放大族证书。这些实现自检不能替代解析覆盖性证明。运行时间与内存随差额增长；本次整理的运行日志随源码一并发布。
+
+\section{一个全参数放大族证书}\label{sec:ray}
+取 $w=t(2,5,1,4,2,6,4)$，有 $N=24t$。由第 \ref{sec:local} 节，只须检查三个差分 $f_j(t)=d_{12t+j}$，其中 $j=1,2,3$。当 $t\ge2$ 时，精确 Newton 展开为 $f_j(t)=\sum_{h=0}^5c_{jh}\binom{t-2}{h}$，其中
+\begin{center}\begin{tabular}{crrrrrr}\toprule
+$j\backslash h$ & 0 & 1 & 2 & 3 & 4 & 5\\\midrule
+1 & 1846 & 6022 & 8718 & 5896 & 1525 & 0\\
+2 & 1005 & 3386 & 5032 & 3476 & 915 & 0\\
+3 & 92 & 683 & 1325 & 1056 & 305 & 0\\\bottomrule\end{tabular}\end{center}
+下面说明该外推的有效性。在单位尺度，一个 $r$ 维非空贪心盒子的区间记为 $[b_i+1,e_i]$；放大后贡献为 $q^r\prod_i(q^{tb_i}-q^{te_i})/(1-q)^r$。若 $r\ge2$，乘 $1-q$ 并展开分子，可得带符号的项
+\[\binom{t(12-b)+j-2}{r-2},\]
+其中 $b$ 是选取端点之和，上标小于 $r-2$ 时取零。对 $t\ge2$，$b>12$ 的项恒为零，$b<12$ 的项为普通二项式多项式（含上标非负且小于 $r-2$ 时的零值），$b=12$ 的项恒定。零维或一维盒子在所需秩处无贡献，因为最大部件为 $6t$。所以 $f_j$ 在 $t\ge2$ 上为次数至多五的多项式，$t=2,\ldots,7$ 的六个精确值确定上表，由 \texttt{verify\_composition.py} 复核。Newton 系数非负且常数项为正，故 $f_j(t)>0$，$12t+3$ 是所有 $t\ge2$ 的一个峰位。$t=1$ 时三个差分为 $171,90,-17$，峰位为 14。此为无穷参数族的有限符号证书，而不是全部七项宿主的界。
+
+\section{尚待解决的问题}
+一般的单峰性猜想仍然开放。本文的方法提出三个具体方向。
+\begin{enumerate}[label=\arabic*.]
+\item 用定量区间卷积估计替代一般量词消去，获得实用的显式阈值 $B_\ell$，特别是 $B_7$。
+\item 令 $E(H)$ 为深度 $H$ 的异常臂的最大重量。递归语法给出精确值\[E(2),\ldots,E(6)=4,8,13,16,21.\]大重量分支的任意反例必有 $T\le2E(H)$，故若能解析证明 $E(H)=O(H)$，二次反例重量界将成为线性界。上述有限数据本身不能证明此界。
+\item 研究控制非负二项式变换的更强组合参数及变换系数的结构。任意一批贪心盒子的变换非负性，提示它可能有其他秩不等式应用。
+\end{enumerate}
+
+\section*{数据与源代码}
+对应的中英文论文、原始验证脚本与本次运行日志一并发布。参考文献的书目信息仍待补全。引用不意味着任何被引用作者为本文背书。本合并稿的解析加强见引理 \ref{lem:cap}、推论 \ref{cor:cap}、命题 \ref{prop:large} 及推论 \ref{cor:excess}，均附证明；计算覆盖范围仍与原研究笔记一致。
+
+\begin{thebibliography}{9}
+\bibitem{vatter} Vatter，含广义子词序秩单峰性猜想 2.6 的文献。\emph{题名、年份与书目识别信息待从作者的参考文献补齐。}
+\bibitem{chen} Chen，关于长度至多六的宿主的秩单峰性预印本（原笔记所引）。\emph{完整作者姓名、题名、日期及编号待补。}
+\bibitem{zz} Yibo Zhang 与 Zhanhe Zhang，原笔记注明日期为 2026 年 11 月 21 日的预印本，第 4 节（最大项恒等式）。\emph{完整题名与编号待补。}
+\bibitem{pouzet} Pouzet，原笔记所引关联矩阵定理，定理 1.6。\emph{完整出版信息待补。}
+\end{thebibliography}
+\end{document}

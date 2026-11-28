@@ -1,0 +1,2 @@
+Two-ended truncation: 27,342 word/depth checks passed.
+Slack-window preservation: 1,200 hosts passed (1,196 changed).

@@ -1,0 +1,11 @@
+delta,small_total_pairs,exceptional_arms,candidate_bucket_pairs,exact_large_total_pairs,result
+4,0,6,8,0,PASS
+5,4,6,2,0,PASS
+6,40,27,204,0,PASS
+7,227,27,125,0,PASS
+8,1011,133,4573,0,PASS
+9,3889,133,3662,0,PASS
+10,13708,615,113462,0,PASS
+11,45460,615,101380,0,PASS
+12,144699,2783,2309119,0,PASS
+13,446795,2783,2166890,0,PASS

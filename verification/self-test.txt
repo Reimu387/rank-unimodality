@@ -1,0 +1,1 @@
+Self-test passed: 6,813 band-oracle arms, 292 pruning-oracle arms, and 400 independent pairs.

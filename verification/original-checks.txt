@@ -1,0 +1,10 @@
+Direct comparison with enumerated sets of subwords: 364 hosts
+Central differences under compression: 300 hosts, 300 shortened
+Factorization for a run of ones: 1323 hosts
+All feasible small profiles at slack 4: 3949 ordered pairs
+All feasible small profiles at slack 5: 3860 ordered pairs
+Newton coefficients for t >= 2:
+  j=1  [1846, 6022, 8718, 5896, 1525, 0]
+  j=2  [1005, 3386, 5032, 3476, 915, 0]
+  j=3  [92, 683, 1325, 1056, 305, 0]
+Rank 23 through 29 at t=2: [29364, 31922, 33768, 34773, 34865, 34039, 32355]
